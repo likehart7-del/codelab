@@ -96,7 +96,7 @@ ex_2_codelab/
 ## 2단계 진행 현황
 
 - [x] Next.js(TypeScript) 프로젝트 구성
-- [x] Git 저장소 생성 (원격 저장소 연결은 아직)
+- [x] Git 저장소 생성 및 원격 저장소 연결 (GitHub `likehart7-del/codelab`)
 - [x] 공통 컴포넌트 분리: 헤더, 푸터, 버튼, 태그, 결과 배지
 - [x] 문제 목록·상세를 더미 데이터로 표시 (+ 제목·번호 검색)
 - [x] 문제 풀이 화면에 Monaco Editor 적용, 언어별 문법 강조 전환

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { ButtonLink } from "@/components/ui/Button";
 import { NAV_ITEMS } from "@/lib/constants";
 import Logo from "./Logo";
 
@@ -54,8 +55,8 @@ export default function Header() {
             ))}
           </ul>
           <div className="nav__auth">
-            <Link href="/login" className="btn btn--ghost">로그인</Link>
-            <Link href="/signup" className="btn btn--primary">회원가입</Link>
+            <ButtonLink href="/login" variant="ghost">로그인</ButtonLink>
+            <ButtonLink href="/signup">회원가입</ButtonLink>
           </div>
         </nav>
       </div>

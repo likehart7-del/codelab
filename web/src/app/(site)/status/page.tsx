@@ -10,6 +10,7 @@ import { LANGUAGES, RESULTS } from "@/lib/constants";
 import { formatNumber } from "@/lib/format";
 import type { ResultCode } from "@/lib/types";
 import "@/styles/pages/status.css";
+import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "채점 현황",
@@ -99,7 +100,7 @@ export default function StatusPage() {
                   <option key={c} value={c}>{RESULTS[c].label}</option>
                 ))}
               </select>
-              <button type="submit" className="btn btn--primary">검색</button>
+              <Button type="submit">검색</Button>
             </div>
           </PreventSubmitForm>
 

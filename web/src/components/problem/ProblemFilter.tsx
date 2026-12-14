@@ -2,6 +2,7 @@ import PreventSubmitForm from "@/components/ui/PreventSubmitForm";
 import LevelTag from "@/components/ui/LevelTag";
 import { LEVELS, TOPICS } from "@/lib/constants";
 import type { Level } from "@/lib/types";
+import { Button } from "@/components/ui/Button";
 
 const LEVEL_KEYS: Level[] = [1, 2, 3, 4, 5];
 const STATUS_OPTIONS = ["전체", "해결", "시도", "미시도"];
@@ -60,8 +61,8 @@ export default function ProblemFilter() {
         </fieldset>
 
         <div className="filter__actions">
-          <button type="reset" className="btn btn--ghost">초기화</button>
-          <button type="submit" className="btn btn--primary">적용하기</button>
+          <Button type="reset" variant="ghost">초기화</Button>
+          <Button type="submit">적용하기</Button>
         </div>
       </PreventSubmitForm>
     </aside>

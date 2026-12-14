@@ -47,7 +47,7 @@ ex_2_codelab/
 │       │       └── signup/page.tsx       /signup
 │       ├── components/           재사용 컴포넌트
 │       │   ├── layout/           Header, Footer, Logo, PageHead
-│       │   ├── ui/               LevelTag, ResultBadge, LangBadge, Pagination, PreventSubmitForm
+│       │   ├── ui/               Button, Tag, LevelTag, ResultBadge, LangBadge, Pagination, PreventSubmitForm
 │       │   ├── problem/          ProblemTable, ProblemFilter, ProblemPane, SolveWorkspace, CodeEditor
 │       │   └── auth/             SocialButtons
 │       ├── data/                 더미 데이터 (3단계에서 API로 교체)

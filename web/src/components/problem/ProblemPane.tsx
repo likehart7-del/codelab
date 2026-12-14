@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LevelTag from "@/components/ui/LevelTag";
+import Tag from "@/components/ui/Tag";
 import { LANGUAGES, LEVELS } from "@/lib/constants";
 import { formatNumber, renderInline } from "@/lib/format";
 import type { Problem } from "@/lib/types";
@@ -40,7 +41,7 @@ export default function ProblemPane({ problem: p, prev, next }: ProblemPaneProps
           <div className="pinfo__tags">
             <LevelTag level={p.level} />
             {p.tags.map((t) => (
-              <span key={t} className="tag">{t}</span>
+              <Tag key={t}>{t}</Tag>
             ))}
             {p.status === "solved" && <span className="pinfo__state">✔ 해결한 문제</span>}
           </div>

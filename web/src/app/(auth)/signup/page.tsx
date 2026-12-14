@@ -3,6 +3,7 @@ import Link from "next/link";
 import SocialButtons from "@/components/auth/SocialButtons";
 import PreventSubmitForm from "@/components/ui/PreventSubmitForm";
 import { LANGUAGES } from "@/lib/constants";
+import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "회원가입",
@@ -101,7 +102,7 @@ export default function SignupPage() {
                 </label>
                 <div className="field__row">
                   <input type="text" id="su-id" className="input is-valid" defaultValue="me_coder" autoComplete="username" />
-                  <button type="button" className="btn btn--outline">중복 확인</button>
+                  <Button variant="outline">중복 확인</Button>
                 </div>
                 <p className="field__msg field__msg--ok">사용할 수 있는 아이디예요.</p>
               </div>
@@ -207,7 +208,7 @@ export default function SignupPage() {
               </div>
             </section>
 
-            <button type="submit" className="btn btn--primary btn--block signup-submit">가입하기</button>
+            <Button type="submit" block className="signup-submit">가입하기</Button>
           </PreventSubmitForm>
         </div>
       </section>

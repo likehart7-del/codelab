@@ -7,6 +7,7 @@ import Pagination from "@/components/ui/Pagination";
 import { getProblemList } from "@/data/problems";
 import { formatNumber } from "@/lib/format";
 import "@/styles/pages/problems.css";
+import { ButtonLink } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "문제 목록",
@@ -88,7 +89,7 @@ export default async function ProblemsPage({ searchParams }: Props) {
             ) : (
               <div className="table-card empty">
                 <p>“{keyword}”에 맞는 문제가 없어요.</p>
-                <Link href="/problems" className="btn btn--outline">전체 문제 보기</Link>
+                <ButtonLink href="/problems" variant="outline">전체 문제 보기</ButtonLink>
               </div>
             )}
 

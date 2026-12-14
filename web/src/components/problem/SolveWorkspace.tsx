@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/Button";
 import ResultBadge from "@/components/ui/ResultBadge";
 import { DEFAULT_TEMPLATES, LANGUAGES, LANGUAGE_MAP } from "@/lib/constants";
 import type { Language, Sample, Submission } from "@/lib/types";
@@ -132,12 +133,12 @@ export default function SolveWorkspace({
       <div className="action-bar">
         <span className="action-bar__save">☁️ 자동 저장 · 7단계에서 연결</span>
         <div className="action-bar__btns">
-          <button type="button" className="btn btn--outline" onClick={() => setTab("run")}>
+          <Button variant="outline" onClick={() => setTab("run")}>
             ▶ 예제 실행
-          </button>
-          <button type="button" className="btn btn--primary" onClick={() => setTab("judge")}>
+          </Button>
+          <Button onClick={() => setTab("judge")}>
             제출하기
-          </button>
+          </Button>
         </div>
       </div>
     </section>

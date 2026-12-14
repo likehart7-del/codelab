@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LevelTag from "@/components/ui/LevelTag";
+import Tag from "@/components/ui/Tag";
 import ResultBadge from "@/components/ui/ResultBadge";
 import { myProgress, notices, siteStats, studySteps, todayProblemId, weeklyRanking } from "@/data/home";
 import { getProblem, getRecentProblems } from "@/data/problems";
@@ -8,6 +9,7 @@ import { LEVELS } from "@/lib/constants";
 import { renderInline } from "@/lib/format";
 import type { Level } from "@/lib/types";
 import "@/styles/pages/home.css";
+import { Button, ButtonLink } from "@/components/ui/Button";
 
 const LEVEL_KEYS: Level[] = [1, 2, 3, 4, 5];
 
@@ -43,7 +45,7 @@ export default function HomePage() {
                 placeholder="문제 번호 또는 제목으로 검색 (예: 1001, 별 찍기)"
                 aria-label="문제 검색"
               />
-              <button type="submit" className="btn btn--primary search__btn">검색</button>
+              <Button type="submit" className="search__btn">검색</Button>
             </form>
 
             <div className="hero__tags">
@@ -71,7 +73,7 @@ export default function HomePage() {
                 </code>
               </pre>
               <div className="editor__result">
-                <span className="result result--ac">✔ 정답</span>
+                <ResultBadge code="ac" label="✔ 정답" />
                 <span className="editor__meta">10 / 10 통과 · 32ms · 9MB</span>
               </div>
             </div>
@@ -150,10 +152,10 @@ export default function HomePage() {
               <div className="tags">
                 <LevelTag level={today.level} />
                 {today.tags.map((t) => (
-                  <span key={t} className="tag">{t}</span>
+                  <Tag key={t}>{t}</Tag>
                 ))}
               </div>
-              <Link href={`/problems/${today.id}`} className="btn btn--primary">도전하기</Link>
+              <ButtonLink href={`/problems/${today.id}`}>도전하기</ButtonLink>
             </div>
           </article>
 
@@ -261,7 +263,7 @@ export default function HomePage() {
               <h2 className="cta__title">선생님이신가요? 👩‍🏫</h2>
               <p className="cta__desc">클래스를 만들고 과제를 내면, 학생별 풀이 현황을 한눈에 확인할 수 있어요.</p>
             </div>
-            <Link href="/signup" className="btn btn--white">클래스 만들기</Link>
+            <ButtonLink href="/signup" variant="white">클래스 만들기</ButtonLink>
           </div>
         </div>
       </section>

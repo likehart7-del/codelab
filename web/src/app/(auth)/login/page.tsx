@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SocialButtons from "@/components/auth/SocialButtons";
 import PreventSubmitForm from "@/components/ui/PreventSubmitForm";
+import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "로그인",
@@ -68,7 +69,7 @@ export default function LoginPage() {
               <Link href="#">비밀번호를 잊으셨나요?</Link>
             </div>
 
-            <button type="submit" className="btn btn--primary btn--block">로그인</button>
+            <Button type="submit" block>로그인</Button>
           </PreventSubmitForm>
 
           <div className="divider">또는 간편 로그인</div>

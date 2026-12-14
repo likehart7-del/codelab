@@ -1,0 +1,28 @@
+/* =========================================================
+   Base - 전역 기본 스타일과 유틸리티
+   ========================================================= */
+
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* 화면에는 숨기고 스크린리더에만 읽히는 텍스트 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 그라데이션 글자 */
+.text-gradient {
+  background: linear-gradient(90deg, var(--primary), var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

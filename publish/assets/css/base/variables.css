@@ -1,0 +1,70 @@
+/* =========================================================
+   디자인 토큰 (색상, 크기, 그림자, 글꼴)
+   - 색이나 둥글기를 바꿀 때는 이 파일만 수정합니다.
+
+   반응형 기준점 (CSS 변수는 @media에 쓸 수 없어 숫자로 통일)
+   - 1024px 이하 : 태블릿
+   -  768px 이하 : 모바일
+   -  480px 이하 : 작은 모바일
+   ========================================================= */
+
+:root {
+  /* 브랜드 색상 */
+  --primary: #5b5bf7;
+  --primary-dark: #4338ca;
+  --primary-light: #eef0ff;
+  --accent: #10b981;
+  --pink: #ec4899;
+
+  /* 글자 색상 */
+  --text: #1e1f2e;
+  --text-sub: #5f6377;
+  --text-muted: #9aa0b4;
+
+  /* 배경·선 */
+  --bg: #ffffff;
+  --bg-tint: #f6f7fc;
+  --line: #e7e9f2;
+
+  /* 채점 결과 색상 */
+  --ac: #10b981;   /* 정답 */
+  --wa: #ef4444;   /* 오답 */
+  --tle: #f59e0b;  /* 시간 초과 */
+  --ce: #8b5cf6;   /* 컴파일 에러 */
+  --re: #ea580c;   /* 런타임 에러 */
+  --mle: #db2777;  /* 메모리 초과 */
+  --pe: #0284c7;   /* 출력 형식 오류 */
+
+  /* 난이도 색상 (씨앗 ~ 숲) */
+  --lv1: #b7791f;  --lv1-bg: #fdf3e1;
+  --lv2: #16a34a;  --lv2-bg: #e8f9ee;
+  --lv3: #0d9488;  --lv3-bg: #e2f7f4;
+  --lv4: #2563eb;  --lv4-bg: #e6f0ff;
+  --lv5: #7c3aed;  --lv5-bg: #f1ebff;
+
+  /* 둥글기 */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+
+  /* 그림자 */
+  --shadow-sm: 0 2px 8px rgba(30, 31, 60, 0.06);
+  --shadow: 0 10px 30px rgba(30, 31, 60, 0.08);
+  --shadow-lg: 0 24px 60px rgba(67, 56, 202, 0.18);
+
+  /* 글꼴 */
+  --font: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  /* 레이아웃 */
+  --header-h: 68px;
+  --container: 1200px;
+  --gutter: 24px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-h: 60px;
+    --gutter: 16px;
+  }
+}

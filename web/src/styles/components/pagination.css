@@ -1,0 +1,60 @@
+/* =========================================================
+   Pagination - 페이지 번호
+   현재 페이지 .is-active, 비활성 버튼 .is-disabled
+   ========================================================= */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 32px;
+}
+
+.pagination__btn {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-sub);
+  transition: background 0.2s, color 0.2s;
+}
+
+.pagination__btn:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.pagination__btn.is-active {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(91, 91, 247, 0.3);
+}
+
+.pagination__btn.is-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.pagination__dots {
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .pagination__btn {
+    min-width: 36px;
+    height: 36px;
+  }
+}
+
+/* 작은 화면에서는 4번째 숫자 버튼을 숨겨 한 줄 유지 */
+@media (max-width: 480px) {
+  .pagination__btn:nth-of-type(5) {
+    display: none;
+  }
+}

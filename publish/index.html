@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeLab - 한 문제씩 키우는 컴퓨팅 사고력</title>
+  <meta name="description" content="프로그래밍 입문자를 위한 온라인 저지. 문제를 읽고 코드를 제출하면 즉시 채점합니다.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- 공통 스타일 → 페이지 전용 스타일 순서 -->
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+</head>
+<body>
+
+  <!-- ===== 헤더 ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__mark">&lt;/&gt;</span>
+        <span class="logo__text">Code<strong>Lab</strong></span>
+      </a>
+
+      <!-- 모바일 메뉴 토글 (CSS 전용) -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle__btn" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="pages/problems.html" class="nav__link">문제</a></li>
+          <li><a href="#" class="nav__link">문제집</a></li>
+          <li><a href="pages/status.html" class="nav__link">채점 현황</a></li>
+          <li><a href="#" class="nav__link">랭킹</a></li>
+          <li><a href="#" class="nav__link">커뮤니티</a></li>
+          <li><a href="#" class="nav__link">클래스</a></li>
+        </ul>
+        <div class="nav__auth">
+          <a href="pages/login.html" class="btn btn--ghost">로그인</a>
+          <a href="pages/signup.html" class="btn btn--primary">회원가입</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 히어로 ===== -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="badge">🌱 프로그래밍 입문자를 위한 온라인 저지</span>
+          <h1 class="hero__title">
+            한 문제씩,<br>
+            <span class="text-gradient">생각하는 힘</span>을 키워요
+          </h1>
+          <p class="hero__desc">
+            문제를 읽고, 코드를 작성하고, 제출하면 바로 채점!<br>
+            작은 성공을 반복하며 컴퓨팅 사고력을 길러보세요.
+          </p>
+
+          <form class="search" action="#" onsubmit="return false;">
+            <span class="search__icon" aria-hidden="true">🔍</span>
+            <input type="text" class="search__input" placeholder="문제 번호 또는 제목으로 검색 (예: 1001, 별 찍기)">
+            <button type="submit" class="btn btn--primary search__btn">검색</button>
+          </form>
+
+          <div class="hero__tags">
+            <span>인기 키워드</span>
+            <a href="#" class="chip">#입출력</a>
+            <a href="#" class="chip">#조건문</a>
+            <a href="#" class="chip">#반복문</a>
+            <a href="#" class="chip">#배열</a>
+          </div>
+        </div>
+
+        <!-- 코드 에디터 미리보기 -->
+        <div class="hero__visual" aria-hidden="true">
+          <div class="editor">
+            <div class="editor__bar">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--green"></span>
+              <span class="editor__file">1001_hello.py</span>
+            </div>
+            <pre class="editor__code"><code><span class="ln">1</span><span class="kw">name</span> = <span class="fn">input</span>()
+<span class="ln">2</span><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">3</span>):
+<span class="ln">3</span>    <span class="fn">print</span>(<span class="str">"Hello,"</span>, name)</code></pre>
+            <div class="editor__result">
+              <span class="result result--ac">✔ 정답</span>
+              <span class="editor__meta">10 / 10 통과 · 32ms · 9MB</span>
+            </div>
+          </div>
+          <div class="float-card float-card--1">🔥 7일 연속 풀이 중</div>
+          <div class="float-card float-card--2">🏅 새싹 단계 달성!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 통계 ===== -->
+    <section class="stats">
+      <div class="container stats__grid">
+        <div class="stat">
+          <strong class="stat__num">1,250+</strong>
+          <span class="stat__label">등록된 문제</span>
+        </div>
+        <div class="stat">
+          <strong class="stat__num">38,400</strong>
+          <span class="stat__label">함께하는 학습자</span>
+        </div>
+        <div class="stat">
+          <strong class="stat__num">2.1M</strong>
+          <span class="stat__label">누적 채점 수</span>
+        </div>
+        <div class="stat">
+          <strong class="stat__num">&lt; 3초</strong>
+          <span class="stat__label">평균 채점 시간</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 단계별 학습 경로 ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2 class="section__title">단계별 학습 경로</h2>
+            <p class="section__desc">씨앗부터 숲까지, 내 수준에 맞는 단계에서 시작하세요.</p>
+          </div>
+          <a href="#" class="link-more">전체 보기 →</a>
+        </div>
+
+        <div class="levels">
+          <a href="#" class="level level--1">
+            <span class="level__icon">🌰</span>
+            <span class="level__step">STEP 1</span>
+            <h3 class="level__name">씨앗</h3>
+            <p class="level__topic">출력 · 변수 · 입력</p>
+            <div class="progress"><span style="width: 100%"></span></div>
+            <span class="level__count">80 / 80 문제</span>
+          </a>
+          <a href="#" class="level level--2">
+            <span class="level__icon">🌱</span>
+            <span class="level__step">STEP 2</span>
+            <h3 class="level__name">새싹</h3>
+            <p class="level__topic">연산자 · 조건문</p>
+            <div class="progress"><span style="width: 64%"></span></div>
+            <span class="level__count">45 / 70 문제</span>
+          </a>
+          <a href="#" class="level level--3">
+            <span class="level__icon">🌿</span>
+            <span class="level__step">STEP 3</span>
+            <h3 class="level__name">줄기</h3>
+            <p class="level__topic">반복문 · 중첩 반복</p>
+            <div class="progress"><span style="width: 12%"></span></div>
+            <span class="level__count">9 / 75 문제</span>
+          </a>
+          <a href="#" class="level level--4">
+            <span class="level__icon">🌳</span>
+            <span class="level__step">STEP 4</span>
+            <h3 class="level__name">나무</h3>
+            <p class="level__topic">배열 · 문자열 · 함수</p>
+            <div class="progress"><span style="width: 0%"></span></div>
+            <span class="level__count">0 / 90 문제</span>
+          </a>
+          <a href="#" class="level level--5">
+            <span class="level__icon">🏞️</span>
+            <span class="level__step">STEP 5</span>
+            <h3 class="level__name">숲</h3>
+            <p class="level__topic">정렬 · 탐색 · 재귀</p>
+            <div class="progress"><span style="width: 0%"></span></div>
+            <span class="level__count">0 / 60 문제</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 오늘의 문제 + 최근 문제 ===== -->
+    <section class="section section--tint">
+      <div class="container two-col">
+
+        <!-- 오늘의 문제 -->
+        <article class="today">
+          <span class="today__label">☀️ 오늘의 문제</span>
+          <h3 class="today__title">
+            <span class="today__no">#1078</span> 짝수만 더하기
+          </h3>
+          <p class="today__desc">
+            정수 n이 입력되었을 때, 1부터 n까지 중 짝수만 모두 더한 값을 출력해 보세요.
+          </p>
+          <div class="today__io">
+            <div>
+              <span class="io-label">입력 예시</span>
+              <code class="io-box">5</code>
+            </div>
+            <div>
+              <span class="io-label">출력 예시</span>
+              <code class="io-box">6</code>
+            </div>
+          </div>
+          <div class="today__foot">
+            <div class="tags">
+              <span class="tag tag--lv2">새싹</span>
+              <span class="tag">반복문</span>
+              <span class="tag">조건문</span>
+            </div>
+            <a href="pages/problem.html" class="btn btn--primary">도전하기</a>
+          </div>
+        </article>
+
+        <!-- 최근 등록된 문제 -->
+        <div class="panel">
+          <div class="panel__head">
+            <h3 class="panel__title">새로 올라온 문제</h3>
+            <a href="#" class="link-more">더보기 →</a>
+          </div>
+          <ul class="problem-list">
+            <li class="problem">
+              <span class="problem__no">1250</span>
+              <a href="#" class="problem__title">거스름돈 계산하기</a>
+              <span class="tag tag--lv2">새싹</span>
+              <span class="problem__rate">62%</span>
+            </li>
+            <li class="problem">
+              <span class="problem__no">1249</span>
+              <a href="#" class="problem__title">다이아몬드 별 찍기</a>
+              <span class="tag tag--lv3">줄기</span>
+              <span class="problem__rate">41%</span>
+            </li>
+            <li class="problem">
+              <span class="problem__no">1248</span>
+              <a href="#" class="problem__title">학생 점수 평균 구하기</a>
+              <span class="tag tag--lv4">나무</span>
+              <span class="problem__rate">55%</span>
+            </li>
+            <li class="problem">
+              <span class="problem__no">1247</span>
+              <a href="#" class="problem__title">자기소개 출력하기</a>
+              <span class="tag tag--lv1">씨앗</span>
+              <span class="problem__rate">88%</span>
+            </li>
+            <li class="problem">
+              <span class="problem__no">1246</span>
+              <a href="#" class="problem__title">숫자 맞히기 (이진 탐색)</a>
+              <span class="tag tag--lv5">숲</span>
+              <span class="problem__rate">27%</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 실시간 채점 + 랭킹 + 공지 ===== -->
+    <section class="section">
+      <div class="container three-col">
+
+        <!-- 실시간 채점 현황 -->
+        <div class="panel">
+          <div class="panel__head">
+            <h3 class="panel__title"><span class="live-dot"></span>실시간 채점</h3>
+            <a href="pages/status.html" class="link-more">전체 →</a>
+          </div>
+          <ul class="judge-list">
+            <li><span class="judge__user">코딩새싹</span><span class="judge__prob">#1078</span><span class="result result--ac">정답</span></li>
+            <li><span class="judge__user">pyLover</span><span class="judge__prob">#1249</span><span class="result result--wa">오답</span></li>
+            <li><span class="judge__user">별헤는밤</span><span class="judge__prob">#1032</span><span class="result result--ac">정답</span></li>
+            <li><span class="judge__user">hello_c</span><span class="judge__prob">#1120</span><span class="result result--tle">시간 초과</span></li>
+            <li><span class="judge__user">중1민준</span><span class="judge__prob">#1003</span><span class="result result--ce">컴파일 에러</span></li>
+          </ul>
+        </div>
+
+        <!-- 이번 주 랭킹 -->
+        <div class="panel">
+          <div class="panel__head">
+            <h3 class="panel__title">이번 주 랭킹</h3>
+            <a href="#" class="link-more">전체 →</a>
+          </div>
+          <ol class="rank-list">
+            <li><span class="rank rank--1">1</span><span class="rank__name">알고리즘요정</span><span class="rank__score">58문제</span></li>
+            <li><span class="rank rank--2">2</span><span class="rank__name">for_ever</span><span class="rank__score">51문제</span></li>
+            <li><span class="rank rank--3">3</span><span class="rank__name">파이썬초보</span><span class="rank__score">47문제</span></li>
+            <li><span class="rank">4</span><span class="rank__name">codingcat</span><span class="rank__score">39문제</span></li>
+            <li><span class="rank">5</span><span class="rank__name">별찍기장인</span><span class="rank__score">35문제</span></li>
+          </ol>
+        </div>
+
+        <!-- 공지사항 -->
+        <div class="panel">
+          <div class="panel__head">
+            <h3 class="panel__title">공지사항</h3>
+            <a href="#" class="link-more">전체 →</a>
+          </div>
+          <ul class="notice-list">
+            <li><a href="#"><span class="notice__badge">NEW</span>C++ 언어 채점을 지원합니다</a><time>12.14</time></li>
+            <li><a href="#">겨울방학 30일 챌린지 안내</a><time>12.10</time></li>
+            <li><a href="#">문제집 기능이 업데이트되었어요</a><time>12.03</time></li>
+            <li><a href="#">선생님을 위한 클래스 기능 오픈</a><time>11.27</time></li>
+            <li><a href="#">서버 점검 안내 (11/20 02:00~04:00)</a><time>11.18</time></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 이용 방법 ===== -->
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <div>
+            <h2 class="section__title">이렇게 공부해요</h2>
+            <p class="section__desc">세 단계면 충분해요. 틀려도 괜찮아요, 다시 도전하면 되니까요!</p>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step__num">01</span>
+            <span class="step__icon">📖</span>
+            <h3 class="step__title">문제 읽기</h3>
+            <p class="step__desc">문제 설명과 입력·출력 형식, 예제를 꼼꼼히 읽어요.</p>
+          </div>
+          <div class="step">
+            <span class="step__num">02</span>
+            <span class="step__icon">⌨️</span>
+            <h3 class="step__title">코드 작성</h3>
+            <p class="step__desc">웹 에디터에서 바로 코드를 쓰고 예제로 실행해 봐요.</p>
+          </div>
+          <div class="step">
+            <span class="step__num">03</span>
+            <span class="step__icon">⚡</span>
+            <h3 class="step__title">즉시 채점</h3>
+            <p class="step__desc">제출하면 몇 초 만에 결과와 친절한 해설을 받아요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 선생님 배너 ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="cta">
+          <div class="cta__text">
+            <h2 class="cta__title">선생님이신가요? 👩‍🏫</h2>
+            <p class="cta__desc">클래스를 만들고 과제를 내면, 학생별 풀이 현황을 한눈에 확인할 수 있어요.</p>
+          </div>
+          <a href="#" class="btn btn--white">클래스 만들기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="logo logo--light">
+          <span class="logo__mark">&lt;/&gt;</span>
+          <span class="logo__text">Code<strong>Lab</strong></span>
+        </a>
+        <p>프로그래밍 입문자를 위한 온라인 저지</p>
+      </div>
+      <div class="footer__links">
+        <div>
+          <h4>서비스</h4>
+          <a href="pages/problems.html">문제</a>
+          <a href="#">문제집</a>
+          <a href="pages/status.html">채점 현황</a>
+        </div>
+        <div>
+          <h4>지원</h4>
+          <a href="#">이용 가이드</a>
+          <a href="#">자주 묻는 질문</a>
+          <a href="#">문의하기</a>
+        </div>
+        <div>
+          <h4>정책</h4>
+          <a href="#">이용약관</a>
+          <a href="#">개인정보처리방침</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer__copy">© 2026 CodeLab. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

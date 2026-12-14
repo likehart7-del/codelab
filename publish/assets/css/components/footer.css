@@ -1,0 +1,66 @@
+/* =========================================================
+   Footer - 하단 푸터
+   ========================================================= */
+
+.footer {
+  padding: 56px 0 28px;
+  background: #15162a;
+  color: #a5a8c0;
+  font-size: 14px;
+}
+
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.footer__brand p {
+  margin-top: 12px;
+}
+
+.footer__links {
+  display: flex;
+  gap: 64px;
+}
+
+.footer__links h4 {
+  margin-bottom: 12px;
+  color: #fff;
+  font-size: 15px;
+}
+
+.footer__links a {
+  display: block;
+  padding: 3px 0;
+  transition: color 0.2s;
+}
+
+.footer__links a:hover {
+  color: #fff;
+}
+
+.footer__copy {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #2a2b45;
+  font-size: 13px;
+}
+
+/* ----- 반응형 ----- */
+@media (max-width: 768px) {
+  .footer__inner {
+    flex-direction: column;
+  }
+
+  .footer__links {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer__links {
+    flex-wrap: wrap;
+    gap: 28px 40px;
+  }
+}

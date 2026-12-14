@@ -1,0 +1,154 @@
+/* =========================================================
+   Header - 상단 고정 헤더와 내비게이션
+   모바일에서는 체크박스(#nav-toggle)로 메뉴를 여닫습니다 (JS 없음).
+   현재 페이지 메뉴에는 .is-active 를 붙입니다.
+   ========================================================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  height: var(--header-h);
+  gap: 40px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.nav__list {
+  display: flex;
+  gap: 4px;
+}
+
+.nav__link {
+  display: block;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-sub);
+  transition: color 0.2s, background 0.2s;
+}
+
+.nav__link:hover,
+.nav__link.is-active {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.nav__auth {
+  display: flex;
+  gap: 8px;
+}
+
+/* 모바일 메뉴 토글: 데스크톱에서는 숨김 */
+.nav-toggle,
+.nav-toggle__btn {
+  display: none;
+}
+
+/* ----- 태블릿 ----- */
+@media (max-width: 1024px) {
+  .header__inner {
+    gap: 24px;
+  }
+
+  .nav__link {
+    padding: 8px 10px;
+  }
+}
+
+/* ----- 모바일: 햄버거 메뉴 ----- */
+@media (max-width: 768px) {
+  .nav-toggle__btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    padding: 9px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .nav-toggle__btn span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  .nav-toggle:checked + .nav-toggle__btn span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle:checked + .nav-toggle__btn span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle:checked + .nav-toggle__btn span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+
+  .nav-toggle:checked ~ .nav {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav__list {
+    flex-direction: column;
+  }
+
+  .nav__link {
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+
+  .nav__auth {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .nav__auth .btn {
+    flex: 1;
+  }
+
+  .nav__auth .btn--ghost {
+    border: 1px solid var(--line);
+  }
+}

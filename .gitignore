@@ -1,0 +1,21 @@
+# 의존성
+node_modules/
+
+# Next.js 빌드 결과
+web/.next/
+web/out/
+*.tsbuildinfo
+
+# 환경 변수 (비밀 값은 커밋하지 않음)
+.env
+.env*.local
+
+# 로그·OS 파일
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# 에디터 개인 설정
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json

@@ -1,0 +1,32 @@
+/* =========================================================
+   Panel - 흰 카드 박스 (제목 + 더보기 링크 + 내용)
+   ========================================================= */
+
+.panel {
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.panel__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+@media (max-width: 768px) {
+  .panel {
+    padding: 22px;
+  }
+}

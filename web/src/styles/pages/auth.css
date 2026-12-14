@@ -1,0 +1,678 @@
+/* =========================================================
+   Page: 로그인 · 회원가입 (pages/login.html, pages/signup.html)
+   두 페이지가 같은 틀(왼쪽 소개 패널 + 오른쪽 폼)을 공유합니다.
+   입력칸·체크박스 등은 components/form.css 를 사용
+   ========================================================= */
+
+.auth-body {
+  min-height: 100vh;
+  background: var(--bg-tint);
+}
+
+/* ----- 간단한 상단 바 (로고 + 홈으로) ----- */
+.auth-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  padding: 0 32px;
+}
+
+.auth-top .logo--light .logo__text {
+  color: #fff;
+}
+
+.auth-top__home {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-sub);
+  transition: color 0.2s;
+}
+
+.auth-top__home:hover {
+  color: var(--primary);
+}
+
+/* ----- 좌우 분할 ----- */
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* =========================================================
+   왼쪽 소개 패널
+   ========================================================= */
+.auth-brand {
+  /* 폼이 길어도(회원가입) 소개 패널은 화면에 고정 */
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 64px 64px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.16), transparent 35%),
+    radial-gradient(circle at 90% 90%, rgba(236, 72, 153, 0.55), transparent 45%),
+    linear-gradient(150deg, #4338ca 0%, var(--primary) 55%, #7c3aed 100%);
+}
+
+/* 배경 장식 코드 글자 */
+.auth-brand::after {
+  content: "{ }";
+  position: absolute;
+  right: -30px;
+  bottom: -70px;
+  font-family: var(--font-mono);
+  font-size: 260px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.auth-brand__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 460px;
+}
+
+.auth-brand__eyebrow {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.auth-brand__title {
+  margin-top: 18px;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -1px;
+}
+
+.auth-brand__desc {
+  margin-top: 14px;
+  font-size: 16px;
+  opacity: 0.88;
+}
+
+/* 장점 목록 */
+.perks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.perk {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.perk__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.perk strong {
+  display: block;
+  font-size: 15px;
+}
+
+.perk span {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* 로그인 화면의 학습 현황 카드 (장식) */
+.streak-card {
+  margin-top: 36px;
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+}
+
+.streak-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.streak-card__head span {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.streak-card__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.streak-card__days li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.streak-card__days i {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.streak-card__days .on i {
+  background: #a7f3d0;
+}
+
+.streak-card__days .today i {
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+/* =========================================================
+   오른쪽 폼
+   ========================================================= */
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 110px 32px 56px;
+  background: #fff;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-card--wide {
+  max-width: 480px;
+}
+
+.auth-card__title {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.8px;
+}
+
+.auth-card__desc {
+  margin-top: 6px;
+  margin-bottom: 30px;
+  color: var(--text-sub);
+}
+
+/* 로그인 유지 + 비밀번호 찾기 */
+.auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0 24px;
+  font-size: 14px;
+}
+
+.auth-options a {
+  color: var(--text-sub);
+}
+
+.auth-options a:hover {
+  color: var(--primary);
+}
+
+.auth-inline-link {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* 구분선 */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 28px 0 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* 간편 로그인 버튼 */
+.social {
+  display: grid;
+  gap: 10px;
+}
+
+.social__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.social__btn:hover {
+  background: var(--bg-tint);
+}
+
+.social__icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.social__btn--google .social__icon {
+  border: 1px solid var(--line);
+  color: #4285f4;
+}
+
+.social__btn--kakao {
+  border-color: #fee500;
+  background: #fee500;
+  color: #191919;
+}
+
+.social__btn--kakao:hover {
+  background: #fada00;
+}
+
+.social__btn--kakao .social__icon {
+  background: #191919;
+  color: #fee500;
+}
+
+.social__btn--naver {
+  border-color: #03c75a;
+  background: #03c75a;
+  color: #fff;
+}
+
+.social__btn--naver:hover {
+  background: #02b351;
+}
+
+.social__btn--naver .social__icon {
+  background: #fff;
+  color: #03c75a;
+}
+
+/* 아래쪽 전환 링크 */
+.auth-switch {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.auth-switch a {
+  margin-left: 6px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* =========================================================
+   회원가입 전용
+   ========================================================= */
+
+/* 단계 표시 */
+.signup-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.signup-steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.signup-steps li + li::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--line);
+}
+
+.signup-steps b {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg-tint);
+}
+
+.signup-steps .is-current {
+  color: var(--primary);
+}
+
+.signup-steps .is-current b {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* 폼 구역 */
+.form-sec + .form-sec {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.form-sec__title {
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+/* 역할 선택 카드 (학생 / 선생님) */
+.role-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.role-card input {
+  position: absolute;
+  opacity: 0;
+}
+
+.role-card__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 12px;
+  border-radius: var(--radius);
+  border: 2px solid var(--line);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.role-card__box:hover {
+  border-color: #c7c9ff;
+}
+
+.role-card__icon {
+  font-size: 28px;
+}
+
+.role-card__box strong {
+  font-size: 15px;
+}
+
+.role-card__box small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.role-card input:checked + .role-card__box {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.role-card input:focus-visible + .role-card__box {
+  outline: 3px solid rgba(91, 91, 247, 0.3);
+}
+
+/* 비밀번호 강도 */
+.pw-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.pw-meter__bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  flex: 1;
+}
+
+.pw-meter__bars i {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.pw-meter--mid .pw-meter__bars i:nth-child(-n + 3) {
+  background: var(--tle);
+}
+
+.pw-meter__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #d97706;
+  white-space: nowrap;
+}
+
+.pw-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.pw-rules li::before {
+  content: "○ ";
+}
+
+.pw-rules .is-done {
+  color: var(--ac);
+}
+
+.pw-rules .is-done::before {
+  content: "✓ ";
+}
+
+/* 나이 확인 + 보호자 동의 안내 */
+.age-radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.age-notice {
+  display: none;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: #fff8e6;
+  border: 1px solid #fde68a;
+  font-size: 13px;
+  color: #92400e;
+}
+
+.age-notice strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* 만 14세 미만 선택 시 보호자 동의 안내 표시 */
+#age-under:checked ~ .age-notice {
+  display: block;
+}
+
+#age-over:checked ~ .segment [for="age-over"] span,
+#age-under:checked ~ .segment [for="age-under"] span {
+  background: #fff;
+  color: var(--primary);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+/* 약관 동의 */
+.terms {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+
+.terms__all {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.terms__list {
+  padding: 8px 16px 10px;
+}
+
+.terms__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.terms__list .check {
+  color: var(--text-sub);
+}
+
+.terms__view {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: underline;
+}
+
+.req {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.opt {
+  color: var(--text-muted);
+}
+
+.signup-submit {
+  margin-top: 28px;
+}
+
+/* =========================================================
+   반응형
+   ========================================================= */
+
+/* 태블릿 이하: 소개 패널 숨기고 폼만 */
+@media (max-width: 1024px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-brand {
+    display: none;
+  }
+
+  .auth-top {
+    position: static;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .auth-top .logo--light .logo__text {
+    color: var(--text);
+  }
+
+  .auth-top .logo--light .logo__text strong {
+    color: var(--primary);
+  }
+
+  .auth {
+    min-height: calc(100vh - var(--header-h));
+  }
+
+  .auth-main {
+    align-items: flex-start;
+    padding: 48px 24px 64px;
+    background: var(--bg-tint);
+  }
+
+  .auth-card {
+    padding: 36px 32px;
+    border-radius: var(--radius-lg);
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-top {
+    padding: 0 var(--gutter);
+  }
+
+  .auth-main {
+    padding: 0;
+    background: #fff;
+  }
+
+  .auth-card,
+  .auth-card--wide {
+    max-width: none;
+    padding: 32px var(--gutter) 48px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .auth-card__title {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .field__row .btn {
+    padding: 0 14px;
+  }
+
+  .role-card__box {
+    padding: 14px 8px;
+  }
+}

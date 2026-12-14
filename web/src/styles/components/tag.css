@@ -1,0 +1,56 @@
+/* =========================================================
+   Tag - 난이도 태그, 키워드 칩, NEW 배지
+   사용: <span class="tag tag--lv1">씨앗</span>
+         lv1 씨앗 · lv2 새싹 · lv3 줄기 · lv4 나무 · lv5 숲
+   ========================================================= */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--bg-tint);
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tag--lv1 { background: var(--lv1-bg); color: var(--lv1); }
+.tag--lv2 { background: var(--lv2-bg); color: var(--lv2); }
+.tag--lv3 { background: var(--lv3-bg); color: var(--lv3); }
+.tag--lv4 { background: var(--lv4-bg); color: var(--lv4); }
+.tag--lv5 { background: var(--lv5-bg); color: var(--lv5); }
+
+/* 둥근 키워드 칩 (#입출력 등) */
+.chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--text-sub);
+  transition: all 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* 제목 옆 NEW 배지 */
+.badge-new {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--pink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  vertical-align: 2px;
+}

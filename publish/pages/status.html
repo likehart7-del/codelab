@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>채점 현황 - CodeLab</title>
+  <meta name="description" content="모든 사용자의 제출과 채점 결과를 실시간으로 확인하세요.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- 공통 스타일 → 페이지 전용 스타일 순서 -->
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <link rel="stylesheet" href="../assets/css/pages/status.css">
+</head>
+<body>
+
+  <!-- ===== 헤더 ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="../index.html" class="logo">
+        <span class="logo__mark">&lt;/&gt;</span>
+        <span class="logo__text">Code<strong>Lab</strong></span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle__btn" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="problems.html" class="nav__link">문제</a></li>
+          <li><a href="#" class="nav__link">문제집</a></li>
+          <li><a href="status.html" class="nav__link is-active">채점 현황</a></li>
+          <li><a href="#" class="nav__link">랭킹</a></li>
+          <li><a href="#" class="nav__link">커뮤니티</a></li>
+          <li><a href="#" class="nav__link">클래스</a></li>
+        </ul>
+        <div class="nav__auth">
+          <a href="login.html" class="btn btn--ghost">로그인</a>
+          <a href="signup.html" class="btn btn--primary">회원가입</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 페이지 머리말 ===== -->
+    <section class="page-head">
+      <div class="container page-head__inner">
+        <div>
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="../index.html">홈</a>
+            <span>/</span>
+            <span aria-current="page">채점 현황</span>
+          </nav>
+          <h1 class="page-head__title">채점 현황</h1>
+          <p class="page-head__desc">모든 사용자의 제출과 채점 결과를 실시간으로 확인할 수 있어요.</p>
+        </div>
+
+        <!-- 오늘의 채점 요약 -->
+        <div class="today-stats">
+          <div class="today-stats__item">
+            <span class="today-stats__label">오늘 제출</span>
+            <strong>3,482</strong>
+          </div>
+          <div class="today-stats__item">
+            <span class="today-stats__label">오늘 정답률</span>
+            <strong class="is-ac">58.4%</strong>
+          </div>
+          <div class="today-stats__item">
+            <span class="today-stats__label">채점 대기</span>
+            <strong class="is-wait">2건</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="status">
+      <div class="container">
+
+        <!-- ===== 오늘의 결과 분포 ===== -->
+        <div class="dist">
+          <div class="dist__head">
+            <h2 class="dist__title">오늘의 채점 결과 분포</h2>
+            <span class="dist__time">12월 14일 00:00 ~ 지금</span>
+          </div>
+          <div class="dist__bar" role="img" aria-label="정답 58%, 오답 22%, 시간 초과 7%, 컴파일 에러 6%, 런타임 에러 5%, 기타 2%">
+            <span class="dist__seg dist__seg--ac" style="width:58%"></span>
+            <span class="dist__seg dist__seg--wa" style="width:22%"></span>
+            <span class="dist__seg dist__seg--tle" style="width:7%"></span>
+            <span class="dist__seg dist__seg--ce" style="width:6%"></span>
+            <span class="dist__seg dist__seg--re" style="width:5%"></span>
+            <span class="dist__seg dist__seg--etc" style="width:2%"></span>
+          </div>
+          <ul class="dist__legend">
+            <li><i class="dot-ac"></i>정답 <b>58%</b></li>
+            <li><i class="dot-wa"></i>오답 <b>22%</b></li>
+            <li><i class="dot-tle"></i>시간 초과 <b>7%</b></li>
+            <li><i class="dot-ce"></i>컴파일 에러 <b>6%</b></li>
+            <li><i class="dot-re"></i>런타임 에러 <b>5%</b></li>
+            <li><i class="dot-etc"></i>기타 <b>2%</b></li>
+          </ul>
+        </div>
+
+        <!-- ===== 검색 · 필터 ===== -->
+        <form class="sfilter" action="#" onsubmit="return false;">
+          <div class="segment sfilter__scope" role="group" aria-label="보기 범위">
+            <label><input type="radio" name="scope" checked><span>전체 제출</span></label>
+            <label><input type="radio" name="scope"><span>내 제출</span></label>
+          </div>
+
+          <div class="sfilter__fields">
+            <label class="search-input sfilter__field">
+              <span class="sfilter__label">문제</span>
+              <input type="text" placeholder="번호" inputmode="numeric">
+            </label>
+            <label class="search-input sfilter__field sfilter__field--wide">
+              <span class="sfilter__label">아이디</span>
+              <input type="text" placeholder="사용자 아이디">
+            </label>
+            <select class="select" aria-label="언어">
+              <option>모든 언어</option>
+              <option>Python</option>
+              <option>Java</option>
+              <option>JavaScript</option>
+              <option>C</option>
+            </select>
+            <select class="select" aria-label="결과">
+              <option>모든 결과</option>
+              <option>정답</option>
+              <option>오답</option>
+              <option>출력 형식 오류</option>
+              <option>시간 초과</option>
+              <option>메모리 초과</option>
+              <option>런타임 에러</option>
+              <option>컴파일 에러</option>
+            </select>
+            <button type="submit" class="btn btn--primary">검색</button>
+          </div>
+        </form>
+
+        <!-- ===== 목록 상단 ===== -->
+        <div class="list-head">
+          <p class="list-head__info"><span class="live-badge">LIVE</span> 최근 제출 순으로 보여요</p>
+          <label class="switch">
+            <input type="checkbox" checked>
+            <span class="switch__track"></span>
+            실시간 갱신
+          </label>
+        </div>
+
+        <!-- ===== 제출 목록 ===== -->
+        <div class="table-card">
+          <table class="stable">
+            <thead>
+              <tr>
+                <th class="c-id" scope="col">제출 번호</th>
+                <th class="c-user" scope="col">아이디</th>
+                <th class="c-prob" scope="col">문제</th>
+                <th class="c-result" scope="col">결과</th>
+                <th class="c-mem" scope="col">메모리</th>
+                <th class="c-time" scope="col">시간</th>
+                <th class="c-lang" scope="col">언어</th>
+                <th class="c-len" scope="col">코드 길이</th>
+                <th class="c-at" scope="col">제출</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-judging">
+                <td class="c-id">182457</td>
+                <td class="c-user"><a href="#">코딩새싹</a></td>
+                <td class="c-prob"><a href="problem.html"><span class="pno">1078</span>짝수만 더하기</a></td>
+                <td class="c-result"><span class="result result--judging">채점 중 <span class="result__sub">40%</span></span></td>
+                <td class="c-mem">-</td>
+                <td class="c-time">-</td>
+                <td class="c-lang"><span class="lang lang--py">Python</span></td>
+                <td class="c-len">186 B</td>
+                <td class="c-at"><time>방금 전</time></td>
+              </tr>
+              <tr>
+                <td class="c-id">182456</td>
+                <td class="c-user"><a href="#">pyLover</a></td>
+                <td class="c-prob"><a href="#"><span class="pno">1249</span>다이아몬드 별 찍기</a></td>
+                <td class="c-result"><span class="result result--wait">채점 대기</span></td>
+                <td class="c-mem">-</td>
+                <td class="c-time">-</td>
+                <td class="c-lang"><span class="lang lang--java">Java</span></td>
+                <td class="c-len">1,024 B</td>
+                <td class="c-at"><time>방금 전</time></td>
+              </tr>
+              <tr class="is-mine">
+                <td class="c-id"><a href="#" class="code-link" title="내 코드 보기">182455</a></td>
+                <td class="c-user"><a href="#">me_coder</a><span class="mine-badge">나</span></td>
+                <td class="c-prob"><a href="problem.html"><span class="pno">1078</span>짝수만 더하기</a></td>
+                <td class="c-result"><span class="result result--ac">정답</span></td>
+                <td class="c-mem">9,140 KB</td>
+                <td class="c-time">32 ms</td>
+                <td class="c-lang"><span class="lang lang--py">Python</span></td>
+                <td class="c-len">142 B</td>
+                <td class="c-at"><time>12초 전</time></td>
+              </tr>
+              <tr>
+                <td class="c-id">182454</td>
+                <td class="c-user"><a href="#">별헤는밤</a></td>
+                <td class="c-prob"><a href="#"><span class="pno">1032</span>놀이기구 키 제한</a></td>
+                <td class="c-result"><span class="result result--wa">오답 <span class="result__sub">7/10</span></span></td>
+                <td class="c-mem">2,804 KB</td>
+                <td class="c-time">4 ms</td>
+                <td class="c-lang"><span class="lang lang--c">C</span></td>
+                <td class="c-len">318 B</td>
+                <td class="c-at"><time>25초 전</time></td>
+              </tr>
+              <tr>
+                <td class="c-id">182453</td>
+                <td class="c-user"><a href="#">hello_c</a></td>
+                <td class="c-prob"><a href="#"><span class="pno">1120</span>소수 개수 세기</a></td>
+                <td class="c-result"><span class="result result--tle">시간 초과</span></td>
+                <td class="c-mem">-</td>
+                <td class="c-time">-</td>
+                <td class="c-lang"><span class="lang lang--c">C</span></td>
+                <td class="c-len">402 B</td>
+                <td class="c-at"><time>41초 전</time></td>
+              </tr>
+              <tr>
+                <td class="c-id">182452</td>
+                <td class="c-user"><a href="#">중1민준</a></td>
+                <td class="c-prob"><a href="#"><span class="pno">1003</span>두 정수의 합과 차</a></td>
+                <td class="c-result"><span class="result result--ce">컴파일 에러</span></td>
+                <td class="c-mem">-</td>
+                <td class="c-time">-</td>
+                <td class="c-lang"><span class="lang lang--java">Java</span></td>
+                <td class="c-len">388 B</td>
+                <td class="c-at"><time>1분 전</time></td>
+              </tr>
+              <tr>
+                <td class="c-id">182451</td>
+                <td class="c-user"><a href="#">알고리즘요정</a></td>
+                <td class="c-prob"><a href="#"><span class="pno">1246</span>숫자 맞히기 (이진 탐색)</a></td>
+                <td class="c-result"><span class="result result--ac">정답</span></td>
+                <td class="c-mem">41,288 KB</td>
+                <td class="c-time">68 ms</td>
+                <td class="c-lang"><span class="lang lang--js">JavaScript</span></td>
+                <td class="c-len">624 B</td>
+                <td class="c-at"><time>1분 전</time></td>
+              </tr>
+              <tr>
+                <td class="c-id">182450</td>
+                <td class="c-user"><a href="#">for_ever</a></td>
+                <td class="c-prob"><a href="#"><span class="pno">1034</span>윤년 판별하기</a></td>
+                <td class="c-result"><span class="result result--pe">출력 형식 오류</span></td>
+                <td class="c-mem">1,120 KB</td>
+                <td class="c-time">0 ms</td>
+                <td class="c-lang"><span class="lang lang--c">C</span></td>
+                <td class="c-len">265 B</td>
+                <td class="c-at"><time>2분 전</time></td>
+              </tr>
+              <tr>
+                <td class="c-id">182449</td>
+                <td class="c-user"><a href="#">codingcat</a></td>
+                <td class="c-prob"><a href="#"><span class="pno">1248</span>학생 점수 평균 구하기</a></td>
+                <td class="c-result"><span class="result result--re">런타임 에러</span></td>
+                <td class="c-mem">-</td>
+                <td class="c-time">-</td>
+                <td class="c-lang"><span class="lang lang--py">Python</span></td>
+                <td class="c-len">203 B</td>
+                <td class="c-at"><time>2분 전</time></td>
+              </tr>
+              <tr>
+                <td class="c-id">182448</td>
+                <td class="c-user"><a href="#">파이썬초보</a></td>
+                <td class="c-prob"><a href="#"><span class="pno">1250</span>거스름돈 계산하기</a></td>
+                <td class="c-result"><span class="result result--mle">메모리 초과</span></td>
+                <td class="c-mem">-</td>
+                <td class="c-time">-</td>
+                <td class="c-lang"><span class="lang lang--java">Java</span></td>
+                <td class="c-len">856 B</td>
+                <td class="c-at"><time>3분 전</time></td>
+              </tr>
+              <tr class="is-mine">
+                <td class="c-id"><a href="#" class="code-link" title="내 코드 보기">182447</a></td>
+                <td class="c-user"><a href="#">me_coder</a><span class="mine-badge">나</span></td>
+                <td class="c-prob"><a href="problem.html"><span class="pno">1078</span>짝수만 더하기</a></td>
+                <td class="c-result"><span class="result result--wa">오답 <span class="result__sub">3/10</span></span></td>
+                <td class="c-mem">9,128 KB</td>
+                <td class="c-time">30 ms</td>
+                <td class="c-lang"><span class="lang lang--py">Python</span></td>
+                <td class="c-len">138 B</td>
+                <td class="c-at"><time>4분 전</time></td>
+              </tr>
+              <tr>
+                <td class="c-id">182446</td>
+                <td class="c-user"><a href="#">별찍기장인</a></td>
+                <td class="c-prob"><a href="#"><span class="pno">1249</span>다이아몬드 별 찍기</a></td>
+                <td class="c-result"><span class="result result--ac">정답</span></td>
+                <td class="c-mem">1,116 KB</td>
+                <td class="c-time">0 ms</td>
+                <td class="c-lang"><span class="lang lang--c">C</span></td>
+                <td class="c-len">512 B</td>
+                <td class="c-at"><time>5분 전</time></td>
+              </tr>
+              <tr>
+                <td class="c-id">182445</td>
+                <td class="c-user"><a href="#">sunny</a></td>
+                <td class="c-prob"><a href="#"><span class="pno">1001</span>Hello, World! 출력하기</a></td>
+                <td class="c-result"><span class="result result--ac">정답</span></td>
+                <td class="c-mem">39,872 KB</td>
+                <td class="c-time">52 ms</td>
+                <td class="c-lang"><span class="lang lang--js">JavaScript</span></td>
+                <td class="c-len">29 B</td>
+                <td class="c-at"><time>6분 전</time></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 페이지네이션 -->
+        <nav class="pagination" aria-label="페이지 이동">
+          <a href="#" class="pagination__btn is-disabled" aria-label="이전 페이지">‹</a>
+          <a href="#" class="pagination__btn is-active" aria-current="page">1</a>
+          <a href="#" class="pagination__btn">2</a>
+          <a href="#" class="pagination__btn">3</a>
+          <a href="#" class="pagination__btn">4</a>
+          <span class="pagination__dots">…</span>
+          <a href="#" class="pagination__btn">268</a>
+          <a href="#" class="pagination__btn" aria-label="다음 페이지">›</a>
+        </nav>
+
+        <!-- ===== 채점 결과 안내 (입문자용) ===== -->
+        <details class="guide">
+          <summary class="guide__summary">📘 채점 결과는 무슨 뜻인가요?</summary>
+          <dl class="guide__list">
+            <div><dt><span class="result result--ac">정답</span></dt><dd>모든 테스트케이스를 통과했어요.</dd></div>
+            <div><dt><span class="result result--wa">오답</span></dt><dd>출력 값이 정답과 달라요. 숫자 옆 7/10은 통과한 테스트케이스 수예요.</dd></div>
+            <div><dt><span class="result result--pe">출력 형식 오류</span></dt><dd>값은 맞지만 띄어쓰기나 줄바꿈이 달라요.</dd></div>
+            <div><dt><span class="result result--tle">시간 초과</span></dt><dd>제한 시간 안에 끝나지 않았어요. 반복문이 끝나는지 확인해 보세요.</dd></div>
+            <div><dt><span class="result result--mle">메모리 초과</span></dt><dd>허용된 메모리보다 많이 사용했어요. 배열 크기를 확인해 보세요.</dd></div>
+            <div><dt><span class="result result--re">런타임 에러</span></dt><dd>실행 중 오류가 났어요. 0으로 나누기나 범위를 벗어난 인덱스가 흔한 원인이에요.</dd></div>
+            <div><dt><span class="result result--ce">컴파일 에러</span></dt><dd>문법 오류로 실행하지 못했어요. Java는 클래스 이름이 Main인지 확인하세요.</dd></div>
+          </dl>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="../index.html" class="logo logo--light">
+          <span class="logo__mark">&lt;/&gt;</span>
+          <span class="logo__text">Code<strong>Lab</strong></span>
+        </a>
+        <p>프로그래밍 입문자를 위한 온라인 저지</p>
+      </div>
+      <div class="footer__links">
+        <div>
+          <h4>서비스</h4>
+          <a href="problems.html">문제</a>
+          <a href="#">문제집</a>
+          <a href="status.html">채점 현황</a>
+        </div>
+        <div>
+          <h4>지원</h4>
+          <a href="#">이용 가이드</a>
+          <a href="#">자주 묻는 질문</a>
+          <a href="#">문의하기</a>
+        </div>
+        <div>
+          <h4>정책</h4>
+          <a href="#">이용약관</a>
+          <a href="#">개인정보처리방침</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer__copy">© 2026 CodeLab. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

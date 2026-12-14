@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>#1078 짝수만 더하기 - CodeLab</title>
+  <meta name="description" content="정수 n이 주어질 때 1부터 n까지 짝수의 합을 구하는 문제">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- 공통 스타일 → 페이지 전용 스타일 순서 -->
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <link rel="stylesheet" href="../assets/css/pages/problem.css">
+</head>
+<body>
+
+  <!-- ===== 헤더 ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="../index.html" class="logo">
+        <span class="logo__mark">&lt;/&gt;</span>
+        <span class="logo__text">Code<strong>Lab</strong></span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle__btn" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="problems.html" class="nav__link is-active">문제</a></li>
+          <li><a href="#" class="nav__link">문제집</a></li>
+          <li><a href="status.html" class="nav__link">채점 현황</a></li>
+          <li><a href="#" class="nav__link">랭킹</a></li>
+          <li><a href="#" class="nav__link">커뮤니티</a></li>
+          <li><a href="#" class="nav__link">클래스</a></li>
+        </ul>
+        <div class="nav__auth">
+          <a href="login.html" class="btn btn--ghost">로그인</a>
+          <a href="signup.html" class="btn btn--primary">회원가입</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="solve">
+
+    <!-- =====================================================
+         왼쪽: 문제 설명
+         ===================================================== -->
+    <section class="pane pane--problem" aria-label="문제 설명">
+      <nav class="pane-tabs" aria-label="문제 메뉴">
+        <a href="#" class="pane-tabs__item is-active">📄 문제</a>
+        <a href="#" class="pane-tabs__item">내 제출 <span class="pane-tabs__count">3</span></a>
+        <a href="#" class="pane-tabs__item">질문 <span class="pane-tabs__count">5</span></a>
+      </nav>
+
+      <div class="pane__body">
+        <!-- 문제 머리 -->
+        <div class="pinfo">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="problems.html">문제</a>
+            <span>/</span>
+            <a href="#">새싹</a>
+            <span>/</span>
+            <span aria-current="page">반복문</span>
+          </nav>
+
+          <h1 class="pinfo__title">
+            <span class="pinfo__no">#1078</span>
+            짝수만 더하기
+          </h1>
+
+          <div class="pinfo__tags">
+            <span class="tag tag--lv2">새싹</span>
+            <span class="tag">반복문</span>
+            <span class="tag">조건문</span>
+            <span class="pinfo__state">✔ 해결한 문제</span>
+          </div>
+
+          <dl class="pinfo__meta">
+            <div><dt>시간 제한</dt><dd>1초</dd></div>
+            <div><dt>메모리 제한</dt><dd>128MB</dd></div>
+            <div><dt>제출</dt><dd>4,210</dd></div>
+            <div><dt>정답률</dt><dd>61.3%</dd></div>
+          </dl>
+        </div>
+
+        <!-- 문제 본문 -->
+        <article class="pdesc">
+          <section class="pdesc__sec">
+            <h2 class="pdesc__title">문제</h2>
+            <p>
+              정수 <code class="inline-code">n</code>이 입력되었을 때,
+              1부터 <code class="inline-code">n</code>까지의 정수 중 <strong>짝수만</strong> 모두 더한 값을 출력해 보세요.
+            </p>
+            <p>
+              예를 들어 <code class="inline-code">n</code>이 5라면 짝수는 2와 4이므로, 2 + 4 = 6을 출력합니다.
+            </p>
+          </section>
+
+          <section class="pdesc__sec">
+            <h2 class="pdesc__title">입력</h2>
+            <p>첫째 줄에 정수 <code class="inline-code">n</code>이 주어집니다. (1 ≤ n ≤ 10,000)</p>
+          </section>
+
+          <section class="pdesc__sec">
+            <h2 class="pdesc__title">출력</h2>
+            <p>1부터 <code class="inline-code">n</code>까지 짝수의 합을 한 줄에 출력합니다.</p>
+          </section>
+
+          <!-- 예제 -->
+          <section class="pdesc__sec">
+            <h2 class="pdesc__title">예제</h2>
+
+            <div class="sample">
+              <div class="sample__box">
+                <div class="sample__head">
+                  <span>예제 입력 1</span>
+                  <button type="button" class="copy-btn">복사</button>
+                </div>
+                <pre class="sample__data">5</pre>
+              </div>
+              <div class="sample__box">
+                <div class="sample__head">
+                  <span>예제 출력 1</span>
+                  <button type="button" class="copy-btn">복사</button>
+                </div>
+                <pre class="sample__data">6</pre>
+              </div>
+            </div>
+
+            <div class="sample">
+              <div class="sample__box">
+                <div class="sample__head">
+                  <span>예제 입력 2</span>
+                  <button type="button" class="copy-btn">복사</button>
+                </div>
+                <pre class="sample__data">10</pre>
+              </div>
+              <div class="sample__box">
+                <div class="sample__head">
+                  <span>예제 출력 2</span>
+                  <button type="button" class="copy-btn">복사</button>
+                </div>
+                <pre class="sample__data">30</pre>
+              </div>
+            </div>
+            <p class="sample__note">💡 2 + 4 + 6 + 8 + 10 = 30</p>
+          </section>
+
+          <!-- 단계별 힌트 (펼치기) -->
+          <section class="pdesc__sec">
+            <h2 class="pdesc__title">힌트</h2>
+            <div class="hints">
+              <details class="hint">
+                <summary><span class="hint__step">1단계</span> 어떤 개념이 필요할까요?</summary>
+                <p>1부터 n까지 하나씩 살펴봐야 하니 <strong>반복문</strong>이 필요해요. 짝수인지 확인하려면 <strong>조건문</strong>도 써야 해요.</p>
+              </details>
+              <details class="hint">
+                <summary><span class="hint__step">2단계</span> 짝수는 어떻게 알 수 있을까요?</summary>
+                <p>2로 나눈 나머지가 0이면 짝수예요. 대부분의 언어에서 나머지는 <code class="inline-code">%</code> 연산자로 구해요.</p>
+              </details>
+              <details class="hint">
+                <summary><span class="hint__step">3단계</span> 풀이 흐름 (의사코드)</summary>
+                <pre class="hint__code">합계 = 0
+i를 1부터 n까지 반복:
+    만약 i를 2로 나눈 나머지가 0이면:
+        합계에 i를 더한다
+합계를 출력한다</pre>
+              </details>
+            </div>
+          </section>
+
+          <!-- 언어별 안내 -->
+          <section class="pdesc__sec">
+            <h2 class="pdesc__title">언어별 안내</h2>
+            <table class="lang-table">
+              <thead>
+                <tr><th scope="col">언어</th><th scope="col">시간 제한</th><th scope="col">참고</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>C</td><td>1초</td><td>GCC 13, C11</td></tr>
+                <tr><td>Java</td><td>2초</td><td>클래스 이름은 반드시 <code class="inline-code">Main</code></td></tr>
+                <tr><td>JavaScript</td><td>2초</td><td>Node.js 20, 표준 입력은 <code class="inline-code">fs</code>로 읽기</td></tr>
+                <tr><td>Python</td><td>3초</td><td>Python 3.12</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </article>
+      </div>
+
+      <!-- 이전 / 다음 문제 -->
+      <div class="pane__foot">
+        <a href="#" class="pager">‹ #1077 홀수 개수 세기</a>
+        <a href="problems.html" class="pager pager--list">목록</a>
+        <a href="#" class="pager">#1079 구구단 출력 ›</a>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         오른쪽: 코드 에디터 + 결과
+         - 언어 선택은 라디오 버튼(CSS)으로 코드 영역을 전환합니다.
+         ===================================================== -->
+    <section class="pane pane--editor" aria-label="코드 작성">
+      <input type="radio" name="lang" id="lang-py" class="lang-radio" checked>
+      <input type="radio" name="lang" id="lang-java" class="lang-radio">
+      <input type="radio" name="lang" id="lang-js" class="lang-radio">
+      <input type="radio" name="lang" id="lang-c" class="lang-radio">
+
+      <!-- 에디터 상단 바 -->
+      <div class="editor-bar">
+        <div class="lang-tabs" role="group" aria-label="언어 선택">
+          <label for="lang-py" class="lang-tab">🐍 Python</label>
+          <label for="lang-java" class="lang-tab">☕ Java</label>
+          <label for="lang-js" class="lang-tab">🟨 JavaScript</label>
+          <label for="lang-c" class="lang-tab">⚙️ C</label>
+        </div>
+        <div class="editor-bar__tools">
+          <span class="editor-bar__file">
+            <span class="file file--py">main.py</span>
+            <span class="file file--java">Main.java</span>
+            <span class="file file--js">main.js</span>
+            <span class="file file--c">Main.c</span>
+          </span>
+          <button type="button" class="icon-btn" title="코드 초기화" aria-label="코드 초기화">↺</button>
+          <button type="button" class="icon-btn" title="글자 크기" aria-label="글자 크기">Aa</button>
+        </div>
+      </div>
+
+      <!-- 코드 영역 (언어별) -->
+      <div class="code-area">
+        <!-- Python -->
+        <pre class="code code--py"><code><span class="l"><span class="kw">n</span> = <span class="fn">int</span>(<span class="fn">input</span>())</span><span class="l">total = <span class="num">0</span></span><span class="l"></span><span class="l"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, n + <span class="num">1</span>):</span><span class="l">    <span class="kw">if</span> i % <span class="num">2</span> == <span class="num">0</span>:</span><span class="l">        total += i</span><span class="l"></span><span class="l"><span class="fn">print</span>(total)</span><span class="l is-cursor"></span></code></pre>
+
+        <!-- Java -->
+        <pre class="code code--java"><code><span class="l"><span class="kw">import</span> java.util.Scanner;</span><span class="l"></span><span class="l"><span class="kw">public class</span> <span class="type">Main</span> {</span><span class="l">    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {</span><span class="l">        <span class="type">Scanner</span> sc = <span class="kw">new</span> <span class="type">Scanner</span>(System.in);</span><span class="l">        <span class="kw">int</span> n = sc.<span class="fn">nextInt</span>();</span><span class="l">        <span class="kw">int</span> total = <span class="num">0</span>;</span><span class="l"></span><span class="l">        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= n; i++) {</span><span class="l">            <span class="kw">if</span> (i % <span class="num">2</span> == <span class="num">0</span>) total += i;</span><span class="l">        }</span><span class="l">        System.out.<span class="fn">println</span>(total);</span><span class="l">    }</span><span class="l">}</span></code></pre>
+
+        <!-- JavaScript -->
+        <pre class="code code--js"><code><span class="l"><span class="cm">// 표준 입력 전체를 읽어옵니다</span></span><span class="l"><span class="kw">const</span> input = <span class="fn">require</span>(<span class="str">"fs"</span>).<span class="fn">readFileSync</span>(<span class="num">0</span>, <span class="str">"utf8"</span>).<span class="fn">trim</span>();</span><span class="l"><span class="kw">const</span> n = <span class="fn">Number</span>(input);</span><span class="l"><span class="kw">let</span> total = <span class="num">0</span>;</span><span class="l"></span><span class="l"><span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">1</span>; i &lt;= n; i++) {</span><span class="l">  <span class="kw">if</span> (i % <span class="num">2</span> === <span class="num">0</span>) total += i;</span><span class="l">}</span><span class="l"></span><span class="l">console.<span class="fn">log</span>(total);</span></code></pre>
+
+        <!-- C -->
+        <pre class="code code--c"><code><span class="l"><span class="kw">#include</span> <span class="str">&lt;stdio.h&gt;</span></span><span class="l"></span><span class="l"><span class="kw">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {</span><span class="l">    <span class="kw">int</span> n, total = <span class="num">0</span>;</span><span class="l">    <span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;n);</span><span class="l"></span><span class="l">    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= n; i++) {</span><span class="l">        <span class="kw">if</span> (i % <span class="num">2</span> == <span class="num">0</span>) total += i;</span><span class="l">    }</span><span class="l"></span><span class="l">    <span class="fn">printf</span>(<span class="str">"%d\n"</span>, total);</span><span class="l">    <span class="kw">return</span> <span class="num">0</span>;</span><span class="l">}</span></code></pre>
+      </div>
+
+      <!-- 결과 콘솔 -->
+      <div class="console">
+        <input type="radio" name="console" id="con-judge" class="con-radio" checked>
+        <input type="radio" name="console" id="con-run" class="con-radio">
+
+        <div class="console__tabs" role="group" aria-label="결과 보기">
+          <label for="con-judge" class="console__tab">채점 결과</label>
+          <label for="con-run" class="console__tab">예제 실행</label>
+        </div>
+
+        <div class="console__body">
+          <!-- 채점 결과 -->
+          <div class="con con--judge">
+            <div class="verdict verdict--ac">
+              <span class="verdict__icon">✔</span>
+              <div>
+                <strong class="verdict__title">정답입니다!</strong>
+                <p class="verdict__meta">10 / 10 통과 · 32ms · 9.1MB · Python</p>
+              </div>
+              <a href="#" class="verdict__next">다음 문제 →</a>
+            </div>
+            <ul class="cases" aria-label="테스트케이스별 결과">
+              <li class="case case--ac">1</li>
+              <li class="case case--ac">2</li>
+              <li class="case case--ac">3</li>
+              <li class="case case--ac">4</li>
+              <li class="case case--ac">5</li>
+              <li class="case case--ac">6</li>
+              <li class="case case--ac">7</li>
+              <li class="case case--ac">8</li>
+              <li class="case case--ac">9</li>
+              <li class="case case--ac">10</li>
+            </ul>
+          </div>
+
+          <!-- 예제 실행 결과 -->
+          <div class="con con--run">
+            <table class="run-table">
+              <thead>
+                <tr><th scope="col">예제</th><th scope="col">입력</th><th scope="col">기대 출력</th><th scope="col">실행 결과</th><th scope="col">판정</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td><code>5</code></td><td><code>6</code></td><td><code>6</code></td><td><span class="result result--ac">통과</span></td></tr>
+                <tr><td>2</td><td><code>10</code></td><td><code>30</code></td><td><code>28</code></td><td><span class="result result--wa">실패</span></td></tr>
+              </tbody>
+            </table>
+            <p class="run-tip">💡 예제 2가 틀렸어요. 반복 범위에 <code>n</code>이 포함되는지 확인해 보세요.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 실행 바 -->
+      <div class="action-bar">
+        <span class="action-bar__save">☁️ 자동 저장됨 · 방금 전</span>
+        <div class="action-bar__btns">
+          <button type="button" class="btn btn--outline">▶ 예제 실행</button>
+          <button type="button" class="btn btn--primary">제출하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

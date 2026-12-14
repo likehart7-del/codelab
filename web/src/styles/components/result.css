@@ -1,0 +1,60 @@
+/* =========================================================
+   Result - 채점 결과 배지
+   사용: <span class="result result--ac">정답</span>
+
+   ac  정답            wa  오답            pe  출력 형식 오류
+   tle 시간 초과       mle 메모리 초과     re  런타임 에러
+   ce  컴파일 에러     wait 채점 대기      judging 채점 중
+   ========================================================= */
+
+.result {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.result--ac  { background: rgba(16, 185, 129, 0.15); color: var(--ac); }
+.result--wa  { background: rgba(239, 68, 68, 0.12);  color: var(--wa); }
+.result--pe  { background: rgba(14, 165, 233, 0.13); color: var(--pe); }
+.result--tle { background: rgba(245, 158, 11, 0.15); color: #d97706; }
+.result--mle { background: rgba(236, 72, 153, 0.12); color: var(--mle); }
+.result--re  { background: rgba(249, 115, 22, 0.13); color: var(--re); }
+.result--ce  { background: rgba(139, 92, 246, 0.13); color: var(--ce); }
+
+.result--wait {
+  background: var(--bg-tint);
+  color: var(--text-muted);
+}
+
+/* 채점 중: 회전하는 아이콘 */
+.result--judging {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.result--judging::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: result-spin 0.8s linear infinite;
+}
+
+@keyframes result-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 결과 옆에 붙는 부가 정보 (예: 7/10) */
+.result__sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+}

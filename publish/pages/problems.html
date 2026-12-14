@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>문제 목록 - CodeLab</title>
+  <meta name="description" content="난이도와 개념별로 문제를 골라 풀어보세요.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- 공통 스타일 → 페이지 전용 스타일 순서 -->
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <link rel="stylesheet" href="../assets/css/pages/problems.css">
+</head>
+<body>
+
+  <!-- ===== 헤더 ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="../index.html" class="logo">
+        <span class="logo__mark">&lt;/&gt;</span>
+        <span class="logo__text">Code<strong>Lab</strong></span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle__btn" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="problems.html" class="nav__link is-active">문제</a></li>
+          <li><a href="#" class="nav__link">문제집</a></li>
+          <li><a href="status.html" class="nav__link">채점 현황</a></li>
+          <li><a href="#" class="nav__link">랭킹</a></li>
+          <li><a href="#" class="nav__link">커뮤니티</a></li>
+          <li><a href="#" class="nav__link">클래스</a></li>
+        </ul>
+        <div class="nav__auth">
+          <a href="login.html" class="btn btn--ghost">로그인</a>
+          <a href="signup.html" class="btn btn--primary">회원가입</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 페이지 헤더 ===== -->
+    <section class="page-head">
+      <div class="container page-head__inner">
+        <div>
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="../index.html">홈</a>
+            <span>/</span>
+            <span aria-current="page">문제</span>
+          </nav>
+          <h1 class="page-head__title">문제</h1>
+          <p class="page-head__desc">난이도와 개념별로 골라 풀어보세요. 4개 언어(Python · Java · JavaScript · C)로 제출할 수 있어요.</p>
+        </div>
+
+        <!-- 내 풀이 현황 -->
+        <div class="my-summary">
+          <div class="my-summary__item my-summary__item--ac">
+            <strong>134</strong>
+            <span>해결</span>
+          </div>
+          <div class="my-summary__item my-summary__item--try">
+            <strong>12</strong>
+            <span>시도 중</span>
+          </div>
+          <div class="my-summary__item">
+            <strong>1,250</strong>
+            <span>전체 문제</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="problems">
+      <div class="container problems__layout">
+
+        <!-- ===== 필터 사이드바 ===== -->
+        <aside class="filter">
+          <input type="checkbox" id="filter-toggle" class="filter-toggle">
+          <label for="filter-toggle" class="filter__toggle-btn">
+            <span>⚙️ 필터</span>
+            <span class="filter__count">2개 적용</span>
+            <span class="filter__arrow" aria-hidden="true">▾</span>
+          </label>
+
+          <form class="filter__panel" action="#" onsubmit="return false;">
+            <!-- 난이도 -->
+            <fieldset class="filter__group">
+              <legend class="filter__title">난이도</legend>
+              <label class="check">
+                <input type="checkbox" checked>
+                <span class="check__box"></span>
+                <span class="tag tag--lv1">씨앗</span>
+                <span class="check__num">80</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" checked>
+                <span class="check__box"></span>
+                <span class="tag tag--lv2">새싹</span>
+                <span class="check__num">70</span>
+              </label>
+              <label class="check">
+                <input type="checkbox">
+                <span class="check__box"></span>
+                <span class="tag tag--lv3">줄기</span>
+                <span class="check__num">75</span>
+              </label>
+              <label class="check">
+                <input type="checkbox">
+                <span class="check__box"></span>
+                <span class="tag tag--lv4">나무</span>
+                <span class="check__num">90</span>
+              </label>
+              <label class="check">
+                <input type="checkbox">
+                <span class="check__box"></span>
+                <span class="tag tag--lv5">숲</span>
+                <span class="check__num">60</span>
+              </label>
+            </fieldset>
+
+            <!-- 풀이 상태 -->
+            <fieldset class="filter__group">
+              <legend class="filter__title">풀이 상태</legend>
+              <div class="segment">
+                <label><input type="radio" name="status" checked><span>전체</span></label>
+                <label><input type="radio" name="status"><span>해결</span></label>
+                <label><input type="radio" name="status"><span>시도</span></label>
+                <label><input type="radio" name="status"><span>미시도</span></label>
+              </div>
+            </fieldset>
+
+            <!-- 개념 분류 -->
+            <fieldset class="filter__group">
+              <legend class="filter__title">개념 분류</legend>
+              <div class="select-chips">
+                <label class="select-chip"><input type="checkbox"><span>입출력</span></label>
+                <label class="select-chip"><input type="checkbox"><span>변수</span></label>
+                <label class="select-chip"><input type="checkbox"><span>연산자</span></label>
+                <label class="select-chip"><input type="checkbox"><span>조건문</span></label>
+                <label class="select-chip"><input type="checkbox"><span>반복문</span></label>
+                <label class="select-chip"><input type="checkbox"><span>중첩 반복</span></label>
+                <label class="select-chip"><input type="checkbox"><span>배열</span></label>
+                <label class="select-chip"><input type="checkbox"><span>문자열</span></label>
+                <label class="select-chip"><input type="checkbox"><span>함수</span></label>
+                <label class="select-chip"><input type="checkbox"><span>정렬</span></label>
+                <label class="select-chip"><input type="checkbox"><span>탐색</span></label>
+                <label class="select-chip"><input type="checkbox"><span>재귀</span></label>
+              </div>
+            </fieldset>
+
+            <div class="filter__actions">
+              <button type="reset" class="btn btn--ghost">초기화</button>
+              <button type="submit" class="btn btn--primary">적용하기</button>
+            </div>
+          </form>
+        </aside>
+
+        <!-- ===== 문제 목록 ===== -->
+        <div class="problems__main">
+
+          <!-- 툴바: 검색 + 정렬 -->
+          <div class="toolbar">
+            <form class="search-input toolbar__search" action="#" onsubmit="return false;">
+              <span aria-hidden="true">🔍</span>
+              <input type="text" placeholder="문제 번호 또는 제목 검색" aria-label="문제 검색">
+            </form>
+            <div class="toolbar__right">
+              <span class="toolbar__total">총 <strong>150</strong>문제</span>
+              <select class="select" aria-label="정렬">
+                <option>번호 순</option>
+                <option>최신 순</option>
+                <option>정답률 높은 순</option>
+                <option>정답률 낮은 순</option>
+                <option>푼 사람 많은 순</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 적용된 필터 -->
+          <div class="active-filters">
+            <span class="active-filter">씨앗 <button type="button" aria-label="씨앗 필터 제거">×</button></span>
+            <span class="active-filter">새싹 <button type="button" aria-label="새싹 필터 제거">×</button></span>
+            <button type="button" class="active-filters__clear">모두 지우기</button>
+          </div>
+
+          <!-- 문제 표 -->
+          <div class="table-card">
+            <table class="ptable">
+              <thead>
+                <tr>
+                  <th class="col-status" scope="col"><span class="sr-only">상태</span></th>
+                  <th class="col-no" scope="col">번호</th>
+                  <th class="col-title" scope="col">제목</th>
+                  <th class="col-level" scope="col">난이도</th>
+                  <th class="col-solved" scope="col">맞힌 사람</th>
+                  <th class="col-rate" scope="col">정답률</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-solved">
+                  <td class="col-status"><span class="status status--ac" title="해결">✔</span></td>
+                  <td class="col-no">1001</td>
+                  <td class="col-title">
+                    <a href="problem.html" class="ptitle">Hello, World! 출력하기</a>
+                    <div class="ptags"><span>입출력</span></div>
+                  </td>
+                  <td class="col-level"><span class="tag tag--lv1">씨앗</span></td>
+                  <td class="col-solved">12,480</td>
+                  <td class="col-rate"><div class="rate"><span class="rate__bar"><i style="width:91%"></i></span><span class="rate__num">91.2%</span></div></td>
+                </tr>
+                <tr class="is-solved">
+                  <td class="col-status"><span class="status status--ac" title="해결">✔</span></td>
+                  <td class="col-no">1002</td>
+                  <td class="col-title">
+                    <a href="problem.html" class="ptitle">이름 입력받아 인사하기</a>
+                    <div class="ptags"><span>입출력</span><span>변수</span></div>
+                  </td>
+                  <td class="col-level"><span class="tag tag--lv1">씨앗</span></td>
+                  <td class="col-solved">10,932</td>
+                  <td class="col-rate"><div class="rate"><span class="rate__bar"><i style="width:84%"></i></span><span class="rate__num">84.5%</span></div></td>
+                </tr>
+                <tr class="is-solved">
+                  <td class="col-status"><span class="status status--ac" title="해결">✔</span></td>
+                  <td class="col-no">1003</td>
+                  <td class="col-title">
+                    <a href="problem.html" class="ptitle">두 정수의 합과 차</a>
+                    <div class="ptags"><span>변수</span><span>연산자</span></div>
+                  </td>
+                  <td class="col-level"><span class="tag tag--lv1">씨앗</span></td>
+                  <td class="col-solved">9,871</td>
+                  <td class="col-rate"><div class="rate"><span class="rate__bar"><i style="width:78%"></i></span><span class="rate__num">78.3%</span></div></td>
+                </tr>
+                <tr class="is-tried">
+                  <td class="col-status"><span class="status status--try" title="시도 중">!</span></td>
+                  <td class="col-no">1004</td>
+                  <td class="col-title">
+                    <a href="problem.html" class="ptitle">섭씨를 화씨로 바꾸기</a>
+                    <div class="ptags"><span>연산자</span><span>실수</span></div>
+                  </td>
+                  <td class="col-level"><span class="tag tag--lv1">씨앗</span></td>
+                  <td class="col-solved">7,204</td>
+                  <td class="col-rate"><div class="rate"><span class="rate__bar"><i style="width:59%"></i></span><span class="rate__num">58.9%</span></div></td>
+                </tr>
+                <tr>
+                  <td class="col-status"><span class="status"></span></td>
+                  <td class="col-no">1005</td>
+                  <td class="col-title">
+                    <a href="problem.html" class="ptitle">시, 분, 초로 나누기</a>
+                    <div class="ptags"><span>연산자</span></div>
+                  </td>
+                  <td class="col-level"><span class="tag tag--lv1">씨앗</span></td>
+                  <td class="col-solved">6,518</td>
+                  <td class="col-rate"><div class="rate"><span class="rate__bar"><i style="width:63%"></i></span><span class="rate__num">63.1%</span></div></td>
+                </tr>
+                <tr class="is-solved">
+                  <td class="col-status"><span class="status status--ac" title="해결">✔</span></td>
+                  <td class="col-no">1031</td>
+                  <td class="col-title">
+                    <a href="problem.html" class="ptitle">짝수일까 홀수일까</a>
+                    <div class="ptags"><span>조건문</span></div>
+                  </td>
+                  <td class="col-level"><span class="tag tag--lv2">새싹</span></td>
+                  <td class="col-solved">8,140</td>
+                  <td class="col-rate"><div class="rate"><span class="rate__bar"><i style="width:72%"></i></span><span class="rate__num">72.4%</span></div></td>
+                </tr>
+                <tr class="is-tried">
+                  <td class="col-status"><span class="status status--try" title="시도 중">!</span></td>
+                  <td class="col-no">1032</td>
+                  <td class="col-title">
+                    <a href="problem.html" class="ptitle">놀이기구 키 제한</a>
+                    <div class="ptags"><span>조건문</span></div>
+                  </td>
+                  <td class="col-level"><span class="tag tag--lv2">새싹</span></td>
+                  <td class="col-solved">6,003</td>
+                  <td class="col-rate"><div class="rate"><span class="rate__bar"><i style="width:66%"></i></span><span class="rate__num">65.7%</span></div></td>
+                </tr>
+                <tr>
+                  <td class="col-status"><span class="status"></span></td>
+                  <td class="col-no">1033</td>
+                  <td class="col-title">
+                    <a href="problem.html" class="ptitle">점수로 학점 매기기</a>
+                    <span class="badge-new">NEW</span>
+                    <div class="ptags"><span>조건문</span><span>다중 분기</span></div>
+                  </td>
+                  <td class="col-level"><span class="tag tag--lv2">새싹</span></td>
+                  <td class="col-solved">4,876</td>
+                  <td class="col-rate"><div class="rate"><span class="rate__bar"><i style="width:54%"></i></span><span class="rate__num">54.0%</span></div></td>
+                </tr>
+                <tr>
+                  <td class="col-status"><span class="status"></span></td>
+                  <td class="col-no">1034</td>
+                  <td class="col-title">
+                    <a href="problem.html" class="ptitle">윤년 판별하기</a>
+                    <div class="ptags"><span>조건문</span><span>논리 연산</span></div>
+                  </td>
+                  <td class="col-level"><span class="tag tag--lv2">새싹</span></td>
+                  <td class="col-solved">3,912</td>
+                  <td class="col-rate"><div class="rate"><span class="rate__bar"><i style="width:41%"></i></span><span class="rate__num">41.3%</span></div></td>
+                </tr>
+                <tr>
+                  <td class="col-status"><span class="status"></span></td>
+                  <td class="col-no">1035</td>
+                  <td class="col-title">
+                    <a href="problem.html" class="ptitle">세 수 중 가장 큰 수</a>
+                    <div class="ptags"><span>조건문</span></div>
+                  </td>
+                  <td class="col-level"><span class="tag tag--lv2">새싹</span></td>
+                  <td class="col-solved">4,301</td>
+                  <td class="col-rate"><div class="rate"><span class="rate__bar"><i style="width:57%"></i></span><span class="rate__num">57.2%</span></div></td>
+                </tr>
+                <tr>
+                  <td class="col-status"><span class="status"></span></td>
+                  <td class="col-no">1036</td>
+                  <td class="col-title">
+                    <a href="problem.html" class="ptitle">계산기 만들기 (+, -, *, /)</a>
+                    <div class="ptags"><span>조건문</span><span>연산자</span></div>
+                  </td>
+                  <td class="col-level"><span class="tag tag--lv2">새싹</span></td>
+                  <td class="col-solved">3,488</td>
+                  <td class="col-rate"><div class="rate"><span class="rate__bar"><i style="width:38%"></i></span><span class="rate__num">37.9%</span></div></td>
+                </tr>
+                <tr>
+                  <td class="col-status"><span class="status"></span></td>
+                  <td class="col-no">1037</td>
+                  <td class="col-title">
+                    <a href="problem.html" class="ptitle">거스름돈 동전 개수</a>
+                    <span class="badge-new">NEW</span>
+                    <div class="ptags"><span>연산자</span><span>조건문</span></div>
+                  </td>
+                  <td class="col-level"><span class="tag tag--lv2">새싹</span></td>
+                  <td class="col-solved">2,105</td>
+                  <td class="col-rate"><div class="rate"><span class="rate__bar"><i style="width:49%"></i></span><span class="rate__num">48.6%</span></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 페이지네이션 -->
+          <nav class="pagination" aria-label="페이지 이동">
+            <a href="#" class="pagination__btn is-disabled" aria-label="이전 페이지">‹</a>
+            <a href="#" class="pagination__btn is-active" aria-current="page">1</a>
+            <a href="#" class="pagination__btn">2</a>
+            <a href="#" class="pagination__btn">3</a>
+            <a href="#" class="pagination__btn">4</a>
+            <span class="pagination__dots">…</span>
+            <a href="#" class="pagination__btn">13</a>
+            <a href="#" class="pagination__btn" aria-label="다음 페이지">›</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="../index.html" class="logo logo--light">
+          <span class="logo__mark">&lt;/&gt;</span>
+          <span class="logo__text">Code<strong>Lab</strong></span>
+        </a>
+        <p>프로그래밍 입문자를 위한 온라인 저지</p>
+      </div>
+      <div class="footer__links">
+        <div>
+          <h4>서비스</h4>
+          <a href="problems.html">문제</a>
+          <a href="#">문제집</a>
+          <a href="status.html">채점 현황</a>
+        </div>
+        <div>
+          <h4>지원</h4>
+          <a href="#">이용 가이드</a>
+          <a href="#">자주 묻는 질문</a>
+          <a href="#">문의하기</a>
+        </div>
+        <div>
+          <h4>정책</h4>
+          <a href="#">이용약관</a>
+          <a href="#">개인정보처리방침</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer__copy">© 2026 CodeLab. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
